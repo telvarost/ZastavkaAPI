@@ -117,7 +117,7 @@ dependencies {
 		transitive false
 	}
 
-	modRuntimeOnly ("maven.modrinth:clientsideessentials-stationapi:${project.clientsideessentials_version}") {
+	modImplementation ("maven.modrinth:clientsideessentials-stationapi:${project.clientsideessentials_version}") {
 		transitive false
 	}
 }

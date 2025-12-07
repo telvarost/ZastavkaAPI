@@ -4,12 +4,15 @@
   "package": "com.github.telvarost.zastavkaapi.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "FallingBlockEntityMixin",
     "LivingEntityMixin",
     "WorldMixin"
   ],
   "server": [
+    "server.EntityTrackerEntryMixin"
   ],
   "client": [
+    "client.ClientNetworkHandlerMixin",
     "client.LivingEntityRendererMixin",
     "client.SoundHelperMixin"
   ],
