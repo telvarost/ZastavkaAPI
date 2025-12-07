@@ -7,6 +7,8 @@ A mod for Minecraft Beta 1.7.3 that provides an API for freezing entities, getti
 ### Features (client and server)
 * Ability to get/set enemies frozen time (in Minecraft ticks)
 * Ability to get entity block collision variable (used to dynamically change block collision for different entities)
+* Fixes some falling block entities with StationAPI (simple full cubes, mostly)
+  * Temporary until StationAPI figures out how to handle blocks that are not full cubes that use the same texture for each side
 
 ### Clientside Features
 * Ability to get currently playing streaming song or music song
