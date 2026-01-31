@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.sound.Sound;
 import net.minecraft.client.sound.SoundEntry;
 import net.minecraft.client.sound.SoundManager;
@@ -24,6 +25,8 @@ import paulscode.sound.SoundSystem;
 public abstract class SoundHelperMixin {
 
     @Shadow private static SoundSystem soundSystem;
+    @Shadow private GameOptions gameOptions;
+    @Shadow private static boolean started;
 
     @Unique private int dimensionId = 0;
     @Unique private String biomeTag = "-unknown-";
@@ -36,7 +39,10 @@ public abstract class SoundHelperMixin {
     public void zastavkaApi_tickCancelSong(CallbackInfo ci) {
         if (ZastavkaHelper.cancelCurrentBGM) {
             ZastavkaHelper.cancelCurrentBGM = false;
-            soundSystem.stop("BgMusic");
+
+            if (started && this.gameOptions.musicVolume != 0.0F) {
+                soundSystem.stop("BgMusic");
+            }
         }
     }
 
