@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(FallingBlockEntity.class)
+@Mixin(value = FallingBlockEntity.class, priority = 800)
 public abstract class FallingBlockEntityMixin extends Entity {
     public FallingBlockEntityMixin(World world) {
         super(world);
@@ -23,7 +23,7 @@ public abstract class FallingBlockEntityMixin extends Entity {
                     target = "Lnet/minecraft/entity/FallingBlockEntity;dropItem(II)Lnet/minecraft/entity/ItemEntity;"
             )
     )
-    public ItemEntity hauntedSands_dropItem(FallingBlockEntity instance, int id, int amount, Operation<ItemEntity> original) {
+    public ItemEntity zastavkaApi_dropItem(FallingBlockEntity instance, int id, int amount, Operation<ItemEntity> original) {
         return original.call(instance, Block.BLOCKS[id].asItem().id, amount);
     }
 }

@@ -13,6 +13,7 @@ import java.util.List;
 
 @Mixin(World.class)
 public abstract class WorldMixin {
+
     @Inject(
             method = "getEntityCollisions",
             at = @At(
@@ -20,7 +21,7 @@ public abstract class WorldMixin {
                     target = "Lnet/minecraft/block/Block;addIntersectingBoundingBox(Lnet/minecraft/world/World;IIILnet/minecraft/util/math/Box;Ljava/util/ArrayList;)V"
             )
     )
-    public void getEntityCollisions(Entity entity, Box box, CallbackInfoReturnable<List> cir) {
+    public void zastavkaApi_getEntityCollisions(Entity entity, Box box, CallbackInfoReturnable<List> cir) {
         ZastavkaHelper.collisionEntity = entity;
     }
 }
