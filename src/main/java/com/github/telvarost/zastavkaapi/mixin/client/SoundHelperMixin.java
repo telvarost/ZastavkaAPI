@@ -73,7 +73,11 @@ public abstract class SoundHelperMixin {
     )
     public Sound zastavkaApi_tickGetMusicSong(SoundEntry instance, Operation<Sound> original) {
         Sound currentMusic = original.call(instance);
-        ZastavkaHelper.currentMusicSong = currentMusic.id;
+
+        if (null != currentMusic)
+        {
+            ZastavkaHelper.currentMusicSong = currentMusic.id;
+        }
 
         if (  (null != currentMusic)
            && (null != currentMusic.id)
